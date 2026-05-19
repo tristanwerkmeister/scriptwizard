@@ -4,9 +4,27 @@ How to generate the scripting skill file, and how to read, write, list, rename, 
 
 ---
 
+## ⚠️ Two templates, two different outputs — do not conflate
+
+This file describes filling **two** distinct templates. Confusing them is the single most common failure mode and produces a file that Claude's skill loader rejects.
+
+| | Scripting skill (DELIVERED to user) | Preset record (INTERNAL only) |
+|---|---|---|
+| Template | `references/scripting-skill-template.md` | `references/preset-template.md` |
+| Frontmatter `name:` | `script-wizard-{slug}` — kebab-case, prefixed | `{PRESET_NAME}` — human-friendly, may contain spaces and uppercase |
+| Extra frontmatter fields | None — only `name` and `description` | `slug`, `language`, `newsroom`, `beat`, `created`, `updated` |
+| Output destination | Downloadable file given to the user | `${CLAUDE_SKILL_DIR}/presets/{slug}.md` |
+| Purpose | The actual installable skill the journalist uses | Internal housekeeping for this Setup skill |
+
+If a "scripting skill" file ever has fields like `slug:` or `language:` in its frontmatter, **you have used the wrong template.** Start over.
+
+---
+
 ## Generating the scripting skill file
 
 This is the primary output of a setup or update session. At the end of section 1.7 (and after any management operation that changes preset content), fill `references/scripting-skill-template.md` and deliver the result to the user.
+
+**Do not rewrite the `description:` field.** Copy the full string verbatim from the template, substituting only the `{PRESET_NAME}` placeholder. The trigger phrases inside it ("script this", "write me a script", "convert this article", etc.) are how Claude decides to activate the skill. A condensed or "simpler" description silently breaks activation.
 
 ### Placeholder mapping for the scripting skill template
 
@@ -25,7 +43,12 @@ This is the primary output of a setup or update session. At the end of section 1
 
 ### Self-check before delivering
 
-After filling all placeholders, scan the file for any remaining `{CURLY_BRACES}`. If any remain, fill them or (if genuinely not applicable) delete the line they're on.
+After filling all placeholders, run **all four** of these checks. If any fail, do not deliver the file — re-read `references/scripting-skill-template.md` and start over.
+
+1. **No unfilled placeholders.** Scan for any remaining `{CURLY_BRACES}`. If any remain, fill them or (if genuinely not applicable) delete the line they're on.
+2. **Frontmatter `name:` is valid.** Must match `^script-wizard-[a-z0-9-]+$` — lowercase letters, digits, hyphens only. No spaces. No uppercase. No underscores. If `name:` is the human-friendly preset name (e.g., `WSJ Social`) or is missing the `script-wizard-` prefix, you have used the wrong template.
+3. **Frontmatter has exactly two fields.** Only `name` and `description`. If you see `slug:`, `language:`, `newsroom:`, `beat:`, `created:`, or `updated:` in the frontmatter, you have used the preset record template (`preset-template.md`) by mistake. Start over with `scripting-skill-template.md`.
+4. **Description contains trigger phrases.** The `description:` value must include the literal phrase `script this`. If it doesn't, you have either condensed the description or used the wrong template — in either case, re-copy the description verbatim from `scripting-skill-template.md`.
 
 ### Scripting section — copy verbatim
 
@@ -82,6 +105,8 @@ Mark the session as **read-only**. Follow the read-only path below.
 ---
 
 ## Preset record — placeholder mapping
+
+> 🚧 **You are now in the section for the INTERNAL preset record — not the deliverable.** The placeholder table below fills `preset-template.md`, which is saved to `${CLAUDE_SKILL_DIR}/presets/{slug}.md` for this Setup skill's own use. It is **never** delivered to the user as an installable skill. If you are at the end of setup looking for what to give the user, go back to "Generating the scripting skill file" above.
 
 The preset record (`references/preset-template.md`) is a lightweight management file saved to `presets/`. It lets this Setup skill list, update, duplicate, and rename presets. It is **not** what the journalist installs — the scripting skill (see above) is.
 

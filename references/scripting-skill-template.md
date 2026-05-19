@@ -1,3 +1,20 @@
+<!--
+⚠️  TEMPLATE METADATA — do NOT include this comment in the generated file.
+⚠️  Start the output at the `---` line below.
+
+This template produces the SCRIPTING SKILL — the file delivered to the journalist
+for installation in Claude. The frontmatter has exactly two fields: `name` and
+`description`. Do not add `slug`, `language`, `newsroom`, etc. — those belong in
+the internal preset record (preset-template.md), not here.
+
+The `description:` line below must be copied VERBATIM, substituting only
+{PRESET_NAME}. The trigger phrases ("script this", "write me a script", etc.)
+are how Claude decides to activate the skill — a condensed description silently
+breaks activation.
+
+Before delivering: confirm `name:` matches `^script-wizard-[a-z0-9-]+$` and the
+frontmatter contains only `name` and `description`.
+-->
 ---
 name: script-wizard-{PRESET_SLUG}
 description: Drafts, reviews, and iterates on vertical social media video scripts for {PRESET_NAME}. Triggers on: "script this", "write me a script", "convert this article", "review this draft", "shorter", "punchier", "different hook", or any request to write or revise a vertical video script.

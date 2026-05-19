@@ -178,7 +178,21 @@ After the draft, ask targeted feedback questions — not open-ended "what do you
 
 **Follow the generation procedure in `references/preset-storage.md`.** That file covers how to fill `references/scripting-skill-template.md` and how to deliver the output to the user.
 
-Fill every placeholder in the template, then double-check no `{CURLY_BRACES}` remain.
+**Critical — two different templates exist; use the right one:**
+
+- **`references/scripting-skill-template.md`** — the file you deliver to the user. Frontmatter has exactly two fields: `name:` (always begins with `script-wizard-`) and `description:` (a long string with trigger phrases).
+- **`references/preset-template.md`** — the **internal** preset record saved to `presets/`. Frontmatter has many fields (`name`, `slug`, `language`, `newsroom`, `beat`, `created`, `updated`). **Never deliver this file to the user as a skill** — Claude's skill loader rejects it.
+
+When filling the scripting skill template:
+
+1. Fill every placeholder. Double-check no `{CURLY_BRACES}` remain.
+2. **Do not rewrite the `description:` field.** Copy the full string from the template, substituting only `{PRESET_NAME}`. The trigger phrases ("script this", "write me a script", etc.) are load-bearing — Claude uses them to decide when to activate the skill. A shorter or "simpler" description will silently break activation.
+3. **Validate the frontmatter before delivering.** The deliverable must satisfy all three checks:
+   - `name:` matches the pattern `script-wizard-{slug}` where `{slug}` is lowercase letters, digits, and hyphens only (no spaces, no uppercase, no underscores).
+   - Frontmatter contains exactly two fields: `name` and `description`. No `slug:`, `language:`, `newsroom:`, `beat:`, `created:`, or `updated:` — those belong only in the preset record.
+   - `description:` contains the literal phrase `script this`.
+
+   If any check fails, you are about to deliver the wrong file. Stop, re-read `references/scripting-skill-template.md`, and start over.
 
 After generating, tell the user:
 

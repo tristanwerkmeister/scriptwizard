@@ -1,3 +1,17 @@
+<!--
+⚠️  TEMPLATE METADATA — do NOT include this comment in the generated file.
+⚠️  Start the output at the `---` line below.
+
+This template produces the INTERNAL preset record, saved to:
+    ${CLAUDE_SKILL_DIR}/presets/{slug}.md
+
+It is NOT the file delivered to the user. Claude's skill loader will REJECT this
+file if uploaded as a skill — the extra frontmatter fields (slug, language,
+newsroom, beat, created, updated) violate the skill spec.
+
+The file delivered to the user is generated from:
+    references/scripting-skill-template.md
+-->
 ---
 name: {PRESET_NAME}
 slug: {PRESET_SLUG}
