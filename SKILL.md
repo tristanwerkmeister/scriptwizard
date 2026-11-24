@@ -43,7 +43,7 @@ Before anything else:
 >
 > **How Script Wizard works:** At the end of setup, I'll generate a personalised scripting skill file — `script-wizard-{your-preset-name}.md` — for you to install in Claude. Once installed, that skill handles all your scripting. This skill (Setup) is just for creating and updating presets.
 >
-> Script Wizard works in **Claude Desktop**, **claude.ai Projects**, and the **Claude Code CLI**. Other AI tools (including ChatGPT) can use these instructions manually, but automatic installation isn't supported — I'll generate the file and tell you exactly what to do with it.
+> Script Wizard works in **Claude Desktop**, **claude.ai**, and the **Claude Code CLI**. Other AI tools (including ChatGPT) can use these instructions manually, but automatic installation isn't supported — I'll generate the file and tell you exactly what to do with it.
 >
 > **Time:** About 10 minutes if you come with materials ready, or around 30 minutes if we build it from scratch.
 
@@ -205,10 +205,11 @@ After generating, tell the user:
 > 4. In Claude Desktop: add a skill → point to that folder.
 > 5. That's it. In any future chat, your scripting skill will activate when you say "script this" or "write me a script."
 >
-> **To install it in claude.ai Projects:**
+> **To install it in claude.ai (browser):**
 > 1. Download the file above.
-> 2. Go to your Claude Project → open the knowledge base → upload the file.
-> 3. Future conversations in this project will find your scripting skill automatically.
+> 2. Create a folder named `script-wizard-{preset-slug}`, move the file into it, and rename it to `SKILL.md`.
+> 3. Zip the folder, then open the Skills page (Customize → Skills, or Plugins → Skills in some versions), choose Add → Upload plugin (older versions: Upload a skill), and select the zip.
+> 4. Future conversations will use your scripting skill when you say "script this."
 >
 > Once installed, just say: **"Script this: [your notes]"** — or paste an article and say **"convert this to a script."**
 >

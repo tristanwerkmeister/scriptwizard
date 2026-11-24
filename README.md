@@ -8,7 +8,7 @@ There are two versions depending on what AI tools you use:
 
 | | Claude skill | Standalone system prompt |
 |---|---|---|
-| **Works with** | Claude Desktop or claude.ai Projects only | Any AI (ChatGPT, Gemini, Claude, etc.) |
+| **Works with** | Claude Desktop or claude.ai only | Any AI (ChatGPT, Gemini, Claude, etc.) |
 | **Setup** | Install skill folder, run setup conversation | Copy one file, paste as system prompt |
 | **Preset storage** | Skill manages files automatically | You copy and save a text block |
 | **File** | `SKILL.md` + `references/` | `standalone-system-prompt.md` |
@@ -17,7 +17,7 @@ There are two versions depending on what AI tools you use:
 
 ## Option 1: Claude skill
 
-For journalists using Claude Desktop or claude.ai Projects. The skill manages your preset files automatically and integrates directly into Claude conversations.
+For journalists using Claude Desktop or claude.ai. The skill manages your preset files automatically and integrates directly into Claude conversations.
 
 Script Wizard is two skills in one package:
 
@@ -37,11 +37,18 @@ At the end of setup, Script Wizard generates your personal scripting skill file 
 2. Move the downloaded file into that folder and rename it to `SKILL.md`.
 3. In Claude Desktop: **Add skill → select that folder**.
 
-### claude.ai Projects
+### claude.ai (browser)
 
-1. In your Claude Project, open the knowledge base and upload `SKILL.md` and the entire `references/` folder.
-2. Start a conversation in the Project and say **"set up Script Wizard"**.
-3. At the end of setup, upload the generated scripting skill file to the same Project's knowledge base.
+claude.ai installs skills from a **zip file**, not from the Project knowledge base, and it doesn't accept folders. Don't upload the files in `references/` one by one.
+
+1. Download [`script-wizard-setup.zip`](script-wizard-setup.zip) from this repo (no need to unzip it). To build it yourself: put `SKILL.md` and the `references/` folder inside a folder named `script-wizard-setup`, then zip that folder.
+2. In claude.ai go to the skills page (**Customize → Skills**, which some versions label **Plugins**, with a **Skills** tab). Click **Add** (or **+**), choose **Upload plugin** (older versions: **Upload a skill**), and select the zip. Make sure the skill is switched on.
+3. Start a new chat and say **"set up Script Wizard"**.
+
+At the end of setup, Script Wizard generates your personal scripting skill file (`script-wizard-{your-preset-name}.md`). To install it:
+
+1. Create a folder named `script-wizard-{your-preset-name}` and move the downloaded file into it, renamed to `SKILL.md`.
+2. Zip that folder and upload it the same way.
 
 ---
 
@@ -53,10 +60,10 @@ For anyone using ChatGPT, Gemini, Claude, or any other AI assistant with a syste
 
 1. Open [`standalone-system-prompt.md`](standalone-system-prompt.md).
 2. Copy everything from `=== BEGIN SYSTEM PROMPT ===` to the end of the file.
-3. Paste it into your AI tool's system prompt or custom instructions field:
-   - **ChatGPT:** Create a Project → open it → Customize → paste into the instructions field
-   - **Claude.ai Projects:** Project settings → Project instructions
-   - **Gemini:** System instructions (in Advanced settings)
+3. Add it to your AI tool. The prompt is long (about 35,000 characters), so it won't fit in every instructions field:
+   - **Claude.ai Projects:** Project settings → Project instructions (paste it in).
+   - **Gemini:** System instructions (in Advanced settings), if it accepts the full length.
+   - **ChatGPT:** Project and custom-GPT instruction fields are capped at about 8,000 characters, so the full prompt won't fit. Instead, create a Project, upload `standalone-system-prompt.md` as a Project file, and put this in the instructions field: *"Follow the instructions in the attached standalone-system-prompt.md exactly. When I say 'set up Script Wizard', begin the setup it describes."* If ChatGPT doesn't follow the file reliably, paste the whole prompt as the first message of a new chat instead.
 
 ### First session
 
@@ -101,6 +108,7 @@ Structure, length, and hook type are set per-story at scripting time — they de
 ## File structure
 
 ```
+script-wizard-setup.zip           ← Ready-to-upload zip of SKILL.md + references/ (claude.ai)
 SKILL.md                          ← Claude skill: setup and preset management
 standalone-system-prompt.md       ← Standalone version (any AI tool)
 references/
