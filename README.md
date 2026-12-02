@@ -41,7 +41,7 @@ At the end of setup, Script Wizard generates your personal scripting skill file 
 
 claude.ai installs skills from a **zip file**, not from the Project knowledge base, and it doesn't accept folders. Don't upload the files in `references/` one by one.
 
-1. Download [`script-wizard-setup.zip`](script-wizard-setup.zip) from this repo (no need to unzip it). To build it yourself: put `SKILL.md` and the `references/` folder inside a folder named `script-wizard-setup`, then zip that folder.
+1. Download [`script-wizard-setup.zip`](https://github.com/tristanwerkmeister/scriptwizard/releases/latest/download/script-wizard-setup.zip) (no need to unzip it). Don't use GitHub's **Code → Download ZIP** for this step: that is the whole project, not the skill package. To build it yourself: put `SKILL.md` and the `references/` folder inside a folder named `script-wizard-setup`, then zip that folder.
 2. In claude.ai go to the skills page (**Customize → Skills**, which some versions label **Plugins**, with a **Skills** tab). Click **Add** (or **+**), choose **Upload plugin** (older versions: **Upload a skill**), and select the zip. Make sure the skill is switched on.
 3. Start a new chat and say **"set up Script Wizard"**.
 
@@ -108,7 +108,6 @@ Structure, length, and hook type are set per-story at scripting time — they de
 ## File structure
 
 ```
-script-wizard-setup.zip           ← Ready-to-upload zip of SKILL.md + references/ (claude.ai)
 SKILL.md                          ← Claude skill: setup and preset management
 standalone-system-prompt.md       ← Standalone version (any AI tool)
 references/

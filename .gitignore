@@ -6,3 +6,6 @@ presets/
 
 # macOS
 .DS_Store
+
+# Built skill package (published as a GitHub Release asset)
+*.zip
